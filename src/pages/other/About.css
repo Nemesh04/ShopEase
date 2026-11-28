@@ -1,0 +1,484 @@
+/* =========================================
+   ABOUT PAGE
+========================================= */
+
+.about-page {
+  width: 100%;
+  background: var(--color-background);
+}
+
+/* =========================================
+   ABOUT HERO BANNER
+========================================= */
+
+.about-hero {
+  position: relative;
+  width: 100%;
+  height: 370px;
+  min-height: 370px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #25211d;
+  text-align: center;
+  padding: 20px;
+}
+
+/* HERO BACKGROUND SLIDES */
+
+.about-hero-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1s ease;
+}
+
+.about-hero-slide.active {
+  opacity: 1;
+  animation: aboutHeroZoom 5s ease both;
+}
+
+/* HERO OVERLAY */
+
+.about-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 15, 15, 0.76),
+    rgba(15, 15, 15, 0.38),
+    rgba(15, 15, 15, 0.62)
+  );
+}
+
+/* HERO CONTENT */
+
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(800px, 90%);
+  padding: 20px;
+  color: #ffffff;
+  animation: aboutTextIn 0.7s ease both;
+}
+
+/* SMALL GOLDEN HEADING */
+
+.about-hero-content > span {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #e3c18d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* MAIN HEADING */
+
+.about-hero-content h1 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4.5vw, 49px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1.3px;
+}
+
+/* DESCRIPTION */
+
+.about-hero-content p {
+  max-width: 550px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* BOTTOM HERO LABEL */
+
+.about-hero-label {
+  display: inline-block;
+  margin-top: 21px;
+  padding: 8px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 30px;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   ABOUT HERO ANIMATIONS
+========================================= */
+
+@keyframes aboutHeroZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes aboutTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   OUR STORY IMAGE CAROUSEL
+========================================= */
+
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+  padding-top: 85px;
+  padding-bottom: 85px;
+}
+
+/* STORY IMAGE */
+
+.about-story-image {
+  position: relative;
+  height: 390px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-surface-soft);
+}
+
+.about-story-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 0.9s ease;
+}
+
+.about-story-image img.active {
+  opacity: 1;
+  animation: aboutStoryZoom 4.8s ease forwards;
+}
+
+@keyframes aboutStoryZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.1);
+  }
+}
+
+/* STORY IMAGE CONTROLS */
+
+.about-story-controls {
+  position: absolute;
+  z-index: 2;
+  right: 18px;
+  bottom: 45px;
+  display: flex;
+  gap: 9px;
+}
+
+.about-story-controls button {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.about-story-controls button:hover {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+/* STORY DOTS */
+
+.about-story-dots {
+  position: absolute;
+  z-index: 2;
+  bottom: 17px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.about-story-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.about-story-dots button.active {
+  width: 23px;
+  background: #ffffff;
+}
+
+/* STORY CONTENT */
+
+.about-story-content > span {
+  display: inline-block;
+  color: #e3c18d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.about-story-content h2 {
+  margin: 14px 0;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 34px;
+  line-height: 1.3;
+}
+
+.about-story-content p {
+  margin-top: 15px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   MISSION AND VISION
+========================================= */
+
+.about-mission-section {
+  padding: 65px 0;
+  background: var(--color-surface-soft);
+}
+
+.about-mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.about-info-card {
+  padding: 35px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.about-info-card svg,
+.about-value-card svg,
+.about-benefit-card svg {
+  color: var(--color-accent);
+}
+
+.about-info-card h3,
+.about-value-card h3,
+.about-benefit-card h3 {
+  margin: 17px 0 10px;
+  color: var(--color-text);
+  font-size: 19px;
+}
+
+.about-info-card p,
+.about-value-card p,
+.about-benefit-card p {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   CORE VALUES
+========================================= */
+
+.about-values {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.about-values-grid,
+.about-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 40px;
+}
+
+.about-value-card,
+.about-benefit-card {
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.about-value-card:hover,
+.about-benefit-card:hover {
+  transform: translateY(-5px);
+}
+
+/* =========================================
+   BENEFITS
+========================================= */
+
+.about-benefits {
+  padding: 75px 0 85px;
+  background: var(--color-surface-soft);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1023px) {
+  .about-story {
+    gap: 30px;
+  }
+
+  .about-story-content h2 {
+    font-size: 28px;
+  }
+
+  .about-story-image {
+    height: 350px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+  .about-hero {
+    height: 320px;
+    min-height: 320px;
+    padding: 18px 20px;
+  }
+
+  .about-hero-content {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .about-hero-content > span {
+    margin-bottom: 12px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .about-hero-content h1 {
+    font-size: 31px;
+    letter-spacing: -0.8px;
+  }
+
+  .about-hero-content p {
+    font-size: 12px;
+  }
+
+  .about-hero-label {
+    margin-top: 16px;
+    font-size: 8px;
+  }
+
+  .about-story {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .about-story-image {
+    height: 280px;
+  }
+
+  .about-story-content h2 {
+    font-size: 27px;
+  }
+
+  .about-mission-grid,
+  .about-values-grid,
+  .about-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-mission-section,
+  .about-values,
+  .about-benefits {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .about-hero-content h1 {
+    font-size: 27px;
+  }
+
+  .about-story-image {
+    height: 250px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.about-page button:focus-visible,
+.about-page a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page *,
+  .about-page *::before,
+  .about-page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

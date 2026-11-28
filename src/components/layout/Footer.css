@@ -1,0 +1,317 @@
+
+/* =========================================
+   FOOTER - PREMIUM COMPACT DESIGN
+========================================= */
+
+.footer {
+  width: 100%;
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 42px var(--container-padding) 16px;
+  border-top: 1px solid #333333;
+}
+
+.footer-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.15fr 1.4fr;
+  gap: 35px;
+  align-items: start;
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.footer-logo {
+  display: inline-block;
+  margin-bottom: 12px;
+
+  color: #ffffff !important;
+  font-family: var(--font-heading);
+  font-size: 27px;
+  font-weight: var(--weight-extrabold);
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+.footer-logo span {
+  color: #ffffff;
+  font-weight: var(--weight-medium);
+}
+
+.footer-logo small {
+  color: var(--color-accent);
+}
+
+.footer-brand p,
+.footer-newsletter p {
+  max-width: 310px;
+  margin: 0;
+
+  color: #cccccc;
+  font-family: var(--font-body);
+  font-size: var(--font-xs);
+  line-height: 1.7;
+}
+
+/* =========================================
+   FOOTER COLUMNS
+========================================= */
+
+.footer-column,
+.footer-newsletter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-column h3,
+.footer-newsletter h3 {
+  margin: 3px 0 17px;
+
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: var(--font-md);
+  font-weight: var(--weight-bold);
+}
+
+/* =========================================
+   FOOTER LINKS
+========================================= */
+
+.footer-column a {
+  display: inline-block;
+  margin-bottom: 11px;
+
+  color: #cccccc !important;
+  font-family: var(--font-body);
+  font-size: var(--font-xs);
+  line-height: 1.45;
+  text-decoration: none;
+
+  transition: color var(--transition-fast);
+}
+
+.footer-column a:hover {
+  color: #d6ad76 !important;
+}
+
+/* =========================================
+   NEWSLETTER
+========================================= */
+
+.footer-newsletter form {
+  width: 100%;
+  max-width: 310px;
+  height: 43px;
+
+  display: flex;
+  margin-top: 13px;
+
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.footer-newsletter input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px;
+
+  border: none;
+  outline: none;
+
+  background: #ffffff;
+  color: #171717;
+
+  font-family: var(--font-body);
+  font-size: var(--font-xs);
+}
+
+.footer-newsletter input::placeholder {
+  color: #777777;
+  opacity: 1;
+}
+
+.footer-newsletter form button {
+  width: 45px;
+  min-width: 45px;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: var(--color-accent);
+  color: #ffffff;
+
+  cursor: pointer;
+
+  transition: background var(--transition-normal);
+}
+
+.footer-newsletter form button:hover {
+  background: #916b3e;
+}
+
+.footer-newsletter .newsletter-message {
+  margin-top: 9px;
+  color: #e3c69d;
+  font-size: var(--font-xs);
+  line-height: 1.5;
+}
+
+/* =========================================
+   FOOTER BOTTOM
+========================================= */
+
+.footer-bottom {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 30px auto 0;
+  padding-top: 15px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  border-top: 1px solid #414141;
+}
+
+.footer-bottom p {
+  margin: 0;
+
+  color: #c4c4c4;
+  font-family: var(--font-body);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1023px) {
+  .footer {
+    padding: 36px 28px 16px;
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 35px;
+  }
+
+  .footer-brand p,
+  .footer-newsletter p {
+    max-width: 350px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 32px 20px 16px;
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 20px;
+  }
+
+  .footer-brand,
+  .footer-newsletter {
+    grid-column: 1 / -1;
+  }
+
+  .footer-logo {
+    font-size: 25px;
+    margin-bottom: 9px;
+  }
+
+  .footer-column h3,
+  .footer-newsletter h3 {
+    font-size: var(--font-sm);
+    margin-bottom: 13px;
+  }
+
+  .footer-column a {
+    font-size: var(--font-xs);
+    margin-bottom: 9px;
+  }
+
+  .footer-brand p,
+  .footer-newsletter p {
+    font-size: var(--font-xs);
+    line-height: 1.6;
+  }
+
+  .footer-newsletter form {
+    max-width: 100%;
+    margin-top: 11px;
+  }
+
+  .footer-bottom {
+    margin-top: 25px;
+    padding-top: 13px;
+
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .footer-bottom p {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .footer-container {
+    gap: 24px 14px;
+  }
+
+  .footer-column a {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.footer a:focus-visible,
+.footer button:focus-visible,
+.footer input:focus-visible {
+  outline: 2px solid #d6ad76;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

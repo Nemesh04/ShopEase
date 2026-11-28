@@ -1,0 +1,147 @@
+
+/* Fade In */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slide Up */
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide Down */
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide From Right */
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scale In */
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Skeleton Loading */
+
+@keyframes shimmer {
+  0% {
+    background-position: -500px 0;
+  }
+  100% {
+    background-position: 500px 0;
+  }
+}
+
+/* Reusable Animation Classes */
+
+.animate-fade {
+  animation: fadeIn 400ms var(--ease-premium) both;
+}
+
+.animate-up {
+  animation: slideUp 450ms var(--ease-premium) both;
+}
+
+.animate-down {
+  animation: slideDown 300ms var(--ease-premium) both;
+}
+
+.animate-right {
+  animation: slideRight 350ms var(--ease-premium) both;
+}
+
+.animate-scale {
+  animation: scaleIn 300ms var(--ease-premium) both;
+}
+
+/* Hover Effects */
+
+.hover-lift {
+  transition: transform var(--transition-normal),
+              box-shadow var(--transition-normal);
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.hover-image {
+  overflow: hidden;
+}
+
+.hover-image img {
+  transition: transform 500ms var(--ease-premium);
+}
+
+.hover-image:hover img {
+  transform: scale(1.04);
+}
+
+/* Skeleton */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #eeeeeb 25%,
+    #f8f8f6 50%,
+    #eeeeeb 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: var(--radius-sm);
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,106 @@
+
+.cart-summary {
+  padding: 25px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-summary h2 {
+  margin: 0 0 25px;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-xl);
+  font-weight: var(--weight-bold);
+}
+
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-sm);
+}
+
+.cart-summary-row span:last-child {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.cart-summary-offer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 22px 0;
+  padding: 13px;
+  background: var(--color-surface-soft);
+  border-radius: var(--radius-sm);
+  color: var(--color-secondary);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+}
+
+.cart-summary-offer svg {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.cart-summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: var(--font-md);
+}
+
+.cart-summary-total strong {
+  font-size: var(--font-xl);
+  font-weight: var(--weight-bold);
+}
+
+.cart-checkout-btn {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: var(--font-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.cart-checkout-btn:hover:not(:disabled) {
+  background: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.cart-checkout-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cart-summary-note {
+  margin: 15px 0 0;
+  color: var(--color-text-light);
+  font-size: var(--font-xs);
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .cart-summary {
+    padding: 20px;
+  }
+}

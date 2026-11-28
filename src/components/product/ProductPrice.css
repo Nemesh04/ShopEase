@@ -1,0 +1,30 @@
+
+.product-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.product-price-values {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.product-price-values strong {
+  color: var(--primary);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.product-price-values del {
+  color: #999;
+  font-size: 13px;
+}
+
+.product-discount {
+  color: var(--success);
+  font-size: 11px;
+  font-weight: 700;
+}

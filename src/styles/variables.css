@@ -1,0 +1,159 @@
+
+:root {
+  /* =====================================
+     BRAND COLORS
+  ===================================== */
+
+  --color-primary: #171717;
+  --color-secondary: #404040;
+  --color-accent: #b58a55;
+  --color-accent-hover: #916b3e;
+
+  /* =====================================
+     BACKGROUND COLORS
+  ===================================== */
+
+  --color-background: #f8f8f6;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f1f0ec;
+
+  /* =====================================
+     TEXT COLORS
+  ===================================== */
+
+  --color-text: #171717;
+  --color-text-secondary: #707070;
+  --color-text-light: #999999;
+  --color-text-white: #ffffff;
+
+  /* =====================================
+     STATUS COLORS
+  ===================================== */
+
+  --color-success: #23845b;
+  --color-error: #d94343;
+  --color-warning: #b7791f;
+
+  /* =====================================
+     BORDER COLORS
+  ===================================== */
+
+  --color-border: #e8e6e1;
+  --color-border-dark: #d5d2ca;
+
+  /* =====================================
+     TYPOGRAPHY
+  ===================================== */
+
+  --font-heading: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --font-xs: 12px;
+  --font-sm: 14px;
+  --font-base: 15px;
+  --font-md: 16px;
+  --font-lg: 18px;
+  --font-xl: 23px;
+  --font-2xl: 28px;
+  --font-3xl: 36px;
+  --font-hero: 48px;
+
+  /* =====================================
+     FONT WEIGHTS
+  ===================================== */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* =====================================
+     SPACING SYSTEM
+  ===================================== */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* =====================================
+     LAYOUT
+  ===================================== */
+
+  --container-width: 1440px;
+  --container-padding: 48px;
+  --header-height: 76px;
+
+  /* =====================================
+     BORDER RADIUS
+  ===================================== */
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  /* =====================================
+     BOX SHADOWS
+  ===================================== */
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.10);
+
+  /* =====================================
+     TRANSITIONS & ANIMATIONS
+  ===================================== */
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --transition-fast: 180ms var(--ease-premium);
+  --transition-normal: 250ms var(--ease-premium);
+  --transition-slow: 300ms var(--ease-premium);
+
+  /* =====================================
+     Z-INDEX SYSTEM
+  ===================================== */
+
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+}
+
+/* =====================================
+   TABLET RESPONSIVE VARIABLES
+===================================== */
+
+@media (max-width: 1023px) {
+  :root {
+    --container-padding: 28px;
+    --font-hero: 40px;
+    --font-3xl: 32px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE VARIABLES
+===================================== */
+
+@media (max-width: 767px) {
+  :root {
+    --container-padding: 16px;
+    --header-height: 66px;
+
+    --font-hero: 32px;
+    --font-3xl: 28px;
+    --font-2xl: 23px;
+    --font-xl: 20px;
+    --font-lg: 16px;
+    --font-base: 14px;
+  }
+}

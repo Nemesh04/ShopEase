@@ -1,0 +1,13 @@
+
+.product-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.product-rating svg {
+  flex-shrink: 0;
+}
