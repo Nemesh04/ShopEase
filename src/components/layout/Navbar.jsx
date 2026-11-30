@@ -1,5 +1,5 @@
 
-import { useState, useLayoutEffect, useRef } from "react";
+import { useState, useLayoutEffect, useRef, useEffect } from "react";
 import {
   NavLink,
   useNavigate,
@@ -21,13 +21,11 @@ import {
   LogIn,
 } from "lucide-react";
 
-import CartDrawer from "../cart/CartDrawer";
 import "./Navbar.css";
 
 const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -37,6 +35,27 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
 
   const closeMenu = () => setMenuOpen(false);
 
+  // Close mobile menu whenever route changes
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.search]);
+
+  // Close menu when browser window becomes desktop size
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 767) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  // Search functionality
   const handleSearch = (e) => {
     e.preventDefault();
 
@@ -212,6 +231,7 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
               }
               aria-label="Wishlist"
               title="Wishlist"
+              onClick={closeMenu}
             >
               <Heart size={20} />
 
@@ -223,12 +243,14 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
             </NavLink>
 
             {/* Cart */}
-            <button
-              type="button"
-              className="navbar-icon"
-              onClick={() => setCartDrawerOpen(true)}
+            <NavLink
+              to="/cart"
+              className={({ isActive }) =>
+                `navbar-icon ${isActive ? "active" : ""}`
+              }
               aria-label="Shopping cart"
               title="Cart"
+              onClick={closeMenu}
             >
               <ShoppingBag size={20} />
 
@@ -237,7 +259,7 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
                   {cartCount}
                 </span>
               )}
-            </button>
+            </NavLink>
 
             {/* Notifications */}
             <NavLink
@@ -247,6 +269,7 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
               }
               aria-label="Notifications"
               title="Notifications"
+              onClick={closeMenu}
             >
               <Bell size={20} />
             </NavLink>
@@ -259,6 +282,7 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
               }
               aria-label="My orders"
               title="My Orders"
+              onClick={closeMenu}
             >
               <Package size={20} />
             </NavLink>
@@ -271,6 +295,7 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
               }
               aria-label="My account"
               title="My Account"
+              onClick={closeMenu}
             >
               <UserRound size={20} />
             </NavLink>
@@ -281,7 +306,7 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
               className={`mobile-menu-btn ${
                 menuOpen ? "active" : ""
               }`}
-              onClick={() => setMenuOpen(!menuOpen)}
+              onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={
                 menuOpen ? "Close menu" : "Open menu"
               }
@@ -317,6 +342,7 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
         <NavLink
           to="/"
           end
+          onClick={closeMenu}
           className={({ isActive }) =>
             `bottom-nav-item ${isActive ? "active" : ""}`
           }
@@ -327,6 +353,7 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
 
         <NavLink
           to="/shop"
+          onClick={closeMenu}
           className={({ isActive }) =>
             `bottom-nav-item ${isActive ? "active" : ""}`
           }
@@ -337,6 +364,7 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
 
         <NavLink
           to="/wishlist"
+          onClick={closeMenu}
           className={({ isActive }) =>
             `bottom-nav-item ${isActive ? "active" : ""}`
           }
@@ -354,13 +382,13 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
           <span>Wishlist</span>
         </NavLink>
 
-        <button
-          type="button"
-          className={`bottom-nav-item ${
-            cartDrawerOpen ? "active" : ""
-          }`}
-          onClick={() => setCartDrawerOpen(true)}
-          aria-label="Open cart"
+        {/* Cart */}
+        <NavLink
+          to="/cart"
+          onClick={closeMenu}
+          className={({ isActive }) =>
+            `bottom-nav-item ${isActive ? "active" : ""}`
+          }
         >
           <span className="bottom-nav-icon">
             <ShoppingBag size={20} />
@@ -373,10 +401,11 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
           </span>
 
           <span>Cart</span>
-        </button>
+        </NavLink>
 
         <NavLink
           to="/profile"
+          onClick={closeMenu}
           className={({ isActive }) =>
             `bottom-nav-item ${isActive ? "active" : ""}`
           }
@@ -385,12 +414,6 @@ const Navbar = ({ cartCount = 0, wishlistCount = 0 }) => {
           <span>Profile</span>
         </NavLink>
       </nav>
-
-      {/* Cart Drawer */}
-      <CartDrawer
-        isOpen={cartDrawerOpen}
-        onClose={() => setCartDrawerOpen(false)}
-      />
     </>
   );
 };

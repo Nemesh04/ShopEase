@@ -25,8 +25,6 @@
   padding: 20px;
 }
 
-/* HERO BACKGROUND SLIDES */
-
 .about-hero-slide {
   position: absolute;
   inset: 0;
@@ -43,8 +41,6 @@
   animation: aboutHeroZoom 5s ease both;
 }
 
-/* HERO OVERLAY */
-
 .about-hero-overlay {
   position: absolute;
   inset: 0;
@@ -57,8 +53,6 @@
   );
 }
 
-/* HERO CONTENT */
-
 .about-hero-content {
   position: relative;
   z-index: 2;
@@ -68,8 +62,6 @@
   animation: aboutTextIn 0.7s ease both;
 }
 
-/* SMALL GOLDEN HEADING */
-
 .about-hero-content > span {
   display: inline-block;
   margin-bottom: 15px;
@@ -78,8 +70,6 @@
   font-weight: 700;
   letter-spacing: 3px;
 }
-
-/* MAIN HEADING */
 
 .about-hero-content h1 {
   margin: 0 0 14px;
@@ -91,8 +81,6 @@
   letter-spacing: -1.3px;
 }
 
-/* DESCRIPTION */
-
 .about-hero-content p {
   max-width: 550px;
   margin: 0 auto;
@@ -100,20 +88,6 @@
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.8;
-}
-
-/* BOTTOM HERO LABEL */
-
-.about-hero-label {
-  display: inline-block;
-  margin-top: 21px;
-  padding: 8px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 30px;
-  color: #ffffff;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
 }
 
 /* =========================================
@@ -143,22 +117,21 @@
 }
 
 /* =========================================
-   OUR STORY IMAGE CAROUSEL
+   OUR STORY IMAGE
 ========================================= */
 
 .about-story {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 55px;
   align-items: center;
   padding-top: 85px;
   padding-bottom: 85px;
 }
 
-/* STORY IMAGE */
-
 .about-story-image {
   position: relative;
+  width: 100%;
   height: 390px;
   overflow: hidden;
   border-radius: 12px;
@@ -192,66 +165,11 @@
   }
 }
 
-/* STORY IMAGE CONTROLS */
-
-.about-story-controls {
-  position: absolute;
-  z-index: 2;
-  right: 18px;
-  bottom: 45px;
-  display: flex;
-  gap: 9px;
-}
-
-.about-story-controls button {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.55);
-  color: #ffffff;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.about-story-controls button:hover {
-  background: var(--color-accent);
-  color: #ffffff;
-}
-
-/* STORY DOTS */
-
-.about-story-dots {
-  position: absolute;
-  z-index: 2;
-  bottom: 17px;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transform: translateX(-50%);
-}
-
-.about-story-dots button {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: none;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.65);
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.about-story-dots button.active {
-  width: 23px;
-  background: #ffffff;
-}
-
 /* STORY CONTENT */
+
+.about-story-content {
+  min-width: 0;
+}
 
 .about-story-content > span {
   display: inline-block;
@@ -288,7 +206,7 @@
 
 .about-mission-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 25px;
 }
 
@@ -411,13 +329,8 @@
     font-size: 12px;
   }
 
-  .about-hero-label {
-    margin-top: 16px;
-    font-size: 8px;
-  }
-
   .about-story {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 30px;
     padding-top: 50px;
     padding-bottom: 50px;
@@ -434,7 +347,7 @@
   .about-mission-grid,
   .about-values-grid,
   .about-benefits-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .about-mission-section,

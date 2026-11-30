@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 
@@ -60,9 +59,7 @@ const Contact = () => {
   // Automatic Hero Slider
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentSlide(
-        (prev) => (prev + 1) % contactSlides.length
-      );
+      setCurrentSlide((prev) => (prev + 1) % contactSlides.length);
     }, 5000);
 
     return () => clearInterval(interval);
@@ -143,7 +140,6 @@ const Contact = () => {
 
   return (
     <main className="contact-page">
-
       {/* Hero Carousel */}
       <section className="contact-hero">
         {contactSlides.map((slide, index) => (
@@ -159,6 +155,7 @@ const Contact = () => {
             <div className="contact-hero-overlay">
               <div className="contact-hero-content">
                 <SectionHeading
+                  subtitle="SHOPEASE SUPPORT"
                   title={slide.title}
                   description={slide.subtitle}
                   align="center"
@@ -168,37 +165,22 @@ const Contact = () => {
             </div>
           </div>
         ))}
-
-        {/* Slider Dots */}
-        <div className="contact-slider-dots">
-          {contactSlides.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              className={currentSlide === index ? "active" : ""}
-              onClick={() => setCurrentSlide(index)}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
-        </div>
       </section>
 
       {/* Contact Main Content */}
       <section className="contact-content">
-
         {/* Contact Information */}
         <div className="contact-info">
-
           <SectionHeading
             subtitle="Contact Us"
             title="Get In Touch"
             description="We would love to hear from you. Contact us anytime."
             align="left"
+            className="contact-info-heading"
           />
 
           {/* Contact Information Cards */}
           <div className="contact-info-cards">
-
             <div className="contact-info-card">
               <div className="contact-info-icon">
                 <Mail size={22} />
@@ -242,7 +224,6 @@ const Contact = () => {
                 <p>Monday - Saturday, 9 AM - 6 PM</p>
               </div>
             </div>
-
           </div>
 
           {/* Contact Note */}
@@ -254,12 +235,10 @@ const Contact = () => {
               Our team will get back to you as soon as possible.
             </p>
           </div>
-
         </div>
 
         {/* Contact Form */}
         <div className="contact-form-wrapper">
-
           <div className="contact-form-heading">
             <SectionHeading
               subtitle="Send a Message"
@@ -270,11 +249,7 @@ const Contact = () => {
             />
           </div>
 
-          <form
-            className="contact-form"
-            onSubmit={handleSubmit}
-          >
-
+          <form className="contact-form" onSubmit={handleSubmit}>
             {/* Name */}
             <div className="form-group">
               <label htmlFor="name">Your Name</label>
@@ -369,10 +344,8 @@ const Contact = () => {
                 </>
               )}
             </Button>
-
           </form>
         </div>
-
       </section>
     </main>
   );

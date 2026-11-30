@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
   Target,
@@ -8,8 +7,6 @@ import {
   ShieldCheck,
   Headphones,
   Heart,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
 
 import SectionHeading from "../../components/common/SectionHeading";
@@ -106,7 +103,6 @@ const About = () => {
 
   return (
     <main className="about-page">
-
       {/* ABOUT HERO AUTOMATIC CAROUSEL */}
       <section className="about-hero">
         {heroSlides.map((slide, index) => (
@@ -128,7 +124,7 @@ const About = () => {
         </div>
       </section>
 
-      {/* OUR STORY IMAGE CAROUSEL */}
+      {/* OUR STORY IMAGE */}
       <section className="about-story container">
         <div className="about-story-image">
           {storyImages.map((image, index) => (
@@ -139,56 +135,21 @@ const About = () => {
               className={activeStory === index ? "active" : ""}
             />
           ))}
-
-          <div className="about-story-controls">
-            <button
-              type="button"
-              onClick={() =>
-                setActiveStory(
-                  (prev) =>
-                    (prev - 1 + storyImages.length) % storyImages.length
-                )
-              }
-              aria-label="Previous story image"
-            >
-              <ChevronLeft size={20} />
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                setActiveStory((prev) => (prev + 1) % storyImages.length)
-              }
-              aria-label="Next story image"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
-
-          <div className="about-story-dots">
-            {storyImages.map((image, index) => (
-              <button
-                type="button"
-                key={image}
-                className={activeStory === index ? "active" : ""}
-                onClick={() => setActiveStory(index)}
-                aria-label={`Show story image ${index + 1}`}
-              />
-            ))}
-          </div>
         </div>
 
         <div className="about-story-content">
           <span>OUR STORY</span>
           <h2>Making Everyday Shopping Better</h2>
+
           <p>
-            ShopEase is designed to make online shopping
-            simple, convenient and enjoyable.
+            ShopEase is designed to make online shopping simple,
+            convenient and enjoyable.
           </p>
+
           <p>
-            Our goal is to bring different product categories
-            together in one place, helping customers discover
-            products that suit their needs and lifestyle.
+            Our goal is to bring different product categories together
+            in one place, helping customers discover products that
+            suit their needs and lifestyle.
           </p>
         </div>
       </section>
@@ -200,8 +161,8 @@ const About = () => {
             <Target size={35} />
             <h3>Our Mission</h3>
             <p>
-              To provide a convenient shopping experience
-              with accessible products and customer-focused service.
+              To provide a convenient shopping experience with accessible
+              products and customer-focused service.
             </p>
           </div>
 
@@ -209,8 +170,8 @@ const About = () => {
             <Eye size={35} />
             <h3>Our Vision</h3>
             <p>
-              To create a trusted shopping destination
-              where customers can discover products with confidence.
+              To create a trusted shopping destination where customers
+              can discover products with confidence.
             </p>
           </div>
         </div>
@@ -263,7 +224,6 @@ const About = () => {
           </div>
         </div>
       </section>
-
     </main>
   );
 };

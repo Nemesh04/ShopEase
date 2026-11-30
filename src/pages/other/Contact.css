@@ -67,11 +67,25 @@
   animation: contactFadeUp 0.7s ease both;
 }
 
-/* BANNER HEADING */
+/* ========================================
+   REUSABLE BANNER HEADING
+======================================== */
 
 .contact-banner-heading {
   width: 100%;
   margin: 0 auto;
+}
+
+.contact-banner-heading .section-subtitle {
+  color: #e5bd75;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-bottom: 15px;
+}
+
+.contact-banner-heading .subtitle-line {
+  background: #c99a45;
 }
 
 .contact-banner-heading h2 {
@@ -91,40 +105,6 @@
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.8;
-}
-
-/* SLIDER DOTS */
-
-.contact-slider-dots {
-  position: absolute;
-  bottom: 18px;
-  left: 50%;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  transform: translateX(-50%);
-}
-
-.contact-slider-dots button {
-  width: 7px;
-  height: 7px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.contact-slider-dots button.active {
-  width: 23px;
-  border-radius: 20px;
-  background: #ffffff;
-}
-
-.contact-slider-dots button:hover {
-  background: #ffffff;
 }
 
 /* ========================================
@@ -152,11 +132,11 @@
 
 /* CONTACT SECTION HEADING */
 
-.contact-info > .section-heading {
+.contact-info-heading {
   margin-bottom: 35px;
 }
 
-.contact-info > .section-heading h2 {
+.contact-info-heading h2 {
   color: #382013;
   font-size: 36px;
   font-weight: 700;
@@ -164,13 +144,15 @@
   margin-bottom: 12px;
 }
 
-.contact-info > .section-heading p {
+.contact-info-heading p {
   color: #777777;
   font-size: 15px;
   line-height: 1.7;
 }
 
-/* CONTACT INFORMATION CARDS */
+/* ========================================
+   CONTACT INFORMATION CARDS
+======================================== */
 
 .contact-info-cards {
   display: grid;
@@ -234,7 +216,9 @@
   overflow-wrap: anywhere;
 }
 
-/* CONTACT NOTE */
+/* ========================================
+   CONTACT NOTE
+======================================== */
 
 .contact-note {
   margin-top: 25px;
@@ -504,7 +488,7 @@
     padding: 55px 22px;
   }
 
-  .contact-info > .section-heading h2 {
+  .contact-info-heading h2 {
     font-size: 31px;
   }
 
@@ -533,15 +517,15 @@
     gap: 32px;
   }
 
-  .contact-info > .section-heading {
+  .contact-info-heading {
     margin-bottom: 24px;
   }
 
-  .contact-info > .section-heading h2 {
+  .contact-info-heading h2 {
     font-size: 27px;
   }
 
-  .contact-info > .section-heading p {
+  .contact-info-heading p {
     font-size: 13px;
   }
 

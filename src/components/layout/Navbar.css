@@ -159,10 +159,12 @@
   pointer-events: none;
   background: linear-gradient(90deg, #9e713e, #d3ad79);
   border-radius: 10px;
+
   transition:
     transform 0.35s ease,
     width 0.35s ease,
     opacity 0.2s ease;
+
   z-index: 2;
 }
 
@@ -193,6 +195,7 @@
   background: rgba(245, 243, 238, 0.72);
   border: 1px solid rgba(181, 138, 85, 0.15);
   border-radius: 50px;
+
   transition:
     border-color 0.3s ease,
     background 0.3s ease,
@@ -234,7 +237,7 @@
 }
 
 /* ========================================
-   DESKTOP LOGIN BUTTON - FIXED
+   DESKTOP LOGIN BUTTON
 ======================================== */
 
 .navbar .navbar-actions a.navbar-login-btn,
@@ -272,8 +275,6 @@
     box-shadow 0.3s ease;
 }
 
-/* Login Hover */
-
 .navbar .navbar-actions a.navbar-login-btn:hover,
 .navbar .navbar-actions a.navbar-login-btn:hover:visited {
   color: #ffffff !important;
@@ -290,8 +291,6 @@
   box-shadow: 0 4px 12px rgba(181, 138, 85, 0.2);
 }
 
-/* Login Focus */
-
 .navbar .navbar-actions a.navbar-login-btn:focus,
 .navbar .navbar-actions a.navbar-login-btn:focus-visible {
   color: #ffffff !important;
@@ -305,8 +304,6 @@
   outline: 2px solid rgba(181, 138, 85, 0.4);
   outline-offset: 3px;
 }
-
-/* Login Active / Click */
 
 .navbar .navbar-actions a.navbar-login-btn:active {
   color: #ffffff !important;
@@ -332,6 +329,7 @@
   position: relative;
   width: 39px;
   height: 39px;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -471,6 +469,10 @@
 ======================================== */
 
 @media (max-width: 767px) {
+  .navbar {
+    z-index: 1000;
+  }
+
   .navbar-container {
     display: flex;
     min-height: 66px;
@@ -495,13 +497,14 @@
     gap: 7px;
   }
 
-  /* Mobile Search */
+  /* MOBILE SEARCH */
 
   .navbar-search {
     width: 39px;
     height: 39px;
     justify-content: center;
     padding: 0;
+
     background: rgba(245, 243, 238, 0.75);
     border: 1px solid var(--border);
     border-radius: 50%;
@@ -517,7 +520,7 @@
     display: none;
   }
 
-  /* Hide Desktop Login and Action Icons */
+  /* HIDE DESKTOP ACTIONS */
 
   .navbar .navbar-actions .navbar-login-btn,
   .navbar .navbar-actions .navbar-icon {
@@ -528,7 +531,7 @@
     display: flex;
   }
 
-  /* Mobile Dropdown */
+  /* MOBILE DROPDOWN */
 
   .navbar-links {
     position: absolute;
@@ -547,9 +550,10 @@
     max-width: none;
     padding: 13px;
 
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
+
     border: 1px solid rgba(181, 138, 85, 0.2);
     border-radius: 16px;
     box-shadow: 0 18px 45px rgba(30, 25, 18, 0.13);
@@ -557,6 +561,7 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+
     transform: translateY(-8px);
 
     transition:
@@ -592,7 +597,7 @@
     background: rgba(181, 138, 85, 0.09);
   }
 
-  /* Mobile Login */
+  /* MOBILE LOGIN */
 
   .navbar-mobile-login {
     display: flex;
@@ -621,29 +626,38 @@
     border-color: var(--primary) !important;
   }
 
-  /* Mobile Overlay */
+  /* MOBILE OVERLAY */
 
   .navbar-mobile-overlay {
     position: fixed;
-    inset: 66px 0 0;
+    top: 66px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
     z-index: 999;
+
     display: block;
     width: 100%;
-    height: calc(100% - 66px);
+    height: auto;
+
     background: rgba(24, 21, 17, 0.12);
     border: none;
+
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
   }
 
-  /* Floating Bottom Navigation */
+  /* FLOATING BOTTOM NAVIGATION */
 
   .mobile-bottom-nav {
     position: fixed;
     left: 12px;
     right: 12px;
     bottom: calc(10px + env(safe-area-inset-bottom));
-    z-index: 1000;
+
+    z-index: 1001;
+
     height: 66px;
     padding: 5px 7px;
 
@@ -651,15 +665,20 @@
     align-items: center;
     justify-content: space-around;
 
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.92);
+
     backdrop-filter: blur(24px) saturate(180%);
     -webkit-backdrop-filter: blur(24px) saturate(180%);
+
     border: 1px solid rgba(181, 138, 85, 0.2);
     border-radius: 18px;
+
     box-shadow:
       0 8px 30px rgba(30, 25, 18, 0.11),
       inset 0 1px 0 rgba(255, 255, 255, 0.8);
   }
+
+  /* BOTTOM NAV ITEMS */
 
   .bottom-nav-item {
     position: relative;
@@ -677,11 +696,15 @@
     background: transparent;
     border: none;
     border-radius: 12px;
+
     text-decoration: none;
     font-family: inherit;
     font-size: 10px;
     font-weight: 600;
+
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 
     transition:
       color 0.25s ease,
@@ -694,6 +717,7 @@
   }
 
   .bottom-nav-item svg {
+    flex-shrink: 0;
     transition: transform 0.25s ease;
   }
 
@@ -710,6 +734,7 @@
     position: absolute;
     top: -7px;
     right: -9px;
+
     min-width: 15px;
     height: 15px;
     padding: 0 3px;
@@ -722,12 +747,15 @@
     background: var(--accent);
     border: 1px solid #fff;
     border-radius: 50px;
+
     font-size: 9px;
     font-weight: 700;
   }
 
+  /* MOBILE PAGE SPACING */
+
   body {
-    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
   }
 }
 

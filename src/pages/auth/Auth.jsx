@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import Button from "../../components/ui/Button";
+import SectionHeading from "../../components/common/SectionHeading";
 
 import {
   validateEmail,
@@ -48,7 +49,7 @@ const Auth = () => {
     pincode: "",
   });
 
-  // URL change hone par Login/Register mode update
+  // Update Login/Register mode when URL changes
   useEffect(() => {
     setIsRegister(location.pathname === "/register");
 
@@ -59,7 +60,7 @@ const Auth = () => {
     });
   }, [location.pathname]);
 
-  // Toast automatically hide
+  // Automatically hide toast
   useEffect(() => {
     if (!toast.show) return;
 
@@ -205,7 +206,7 @@ const Auth = () => {
           JSON.stringify([...users, newUser])
         );
 
-        // Password ko currentUser mein save nahi karna
+        // Do not save password in currentUser
         const { password: savedPassword, ...userProfile } =
           newUser;
 
@@ -240,7 +241,7 @@ const Auth = () => {
           return;
         }
 
-        // Password ko currentUser mein save nahi karna
+        // Do not save password in currentUser
         const { password: savedPassword, ...userProfile } =
           user;
 
@@ -313,16 +314,15 @@ const Auth = () => {
         {/* LEFT VISUAL SECTION */}
         <div className="auth-visual">
           <div className="auth-visual-content">
-            <span>WELCOME TO SHOPEASE</span>
 
-            <h1>
-              Style that speaks. Quality that lasts.
-            </h1>
+            <SectionHeading
+              subtitle="WELCOME TO SHOPEASE"
+              title="Style that speaks. Quality that lasts."
+              description="Discover products that match your lifestyle. Enjoy a simple and premium shopping experience."
+              align="left"
+              className="auth-visual-heading"
+            />
 
-            <p>
-              Discover products that match your lifestyle.
-              Enjoy a simple and premium shopping experience.
-            </p>
           </div>
         </div>
 
